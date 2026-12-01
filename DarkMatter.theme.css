@@ -19,3 +19,22 @@
     --accent: 37, 172, 232;
     --accent-alt: 29, 101, 134;
 }
+
+/* Keyboard focus and reduced motion */
+:root { --local-theme-focus: #9ddbff; }
+
+#app-mount :where(button, a[href], input, select, textarea, [tabindex], [role="button"]):focus-visible {
+    outline: 2px solid var(--local-theme-focus);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    :root, .theme-light { --local-theme-focus: Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root { --home-image: none; }
+    :where(button, a[href], input, select, textarea, [tabindex], [role="button"]) {
+        transition-duration: 0s !important;
+    }
+}
